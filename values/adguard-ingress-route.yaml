@@ -1,0 +1,7 @@
+name: adguard-home
+routes:
+  - match: Host(`adguard.home.arpa`)
+    kind: Rule
+    services:
+      - name: adguard-home
+        port: 3000

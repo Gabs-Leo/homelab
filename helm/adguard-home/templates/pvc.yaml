@@ -2,20 +2,23 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: {{ .Values.name }}-data-pvc
+  namespace: adguard
 spec:
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
-      storage: {{ .Values.volume.data-storage }}
+      storage: {{ .Values.volume.dataStorage }}
+
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: {{ .Values.name }}-config-pvc
+  namespace: adguard
 spec:
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
-      storage: {{ .Values.volume.config-storage }}
+      storage: {{ .Values.volume.configStorage }}

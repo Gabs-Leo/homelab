@@ -4,10 +4,10 @@
 
 name: adguard-home
 volume:
-  data-storage: 1Gi
-  config-storage: 1Gi
+  dataStorage: 1Gi
+  configStorage: 1Gi
 deployment:
-  image: adguard/adguardhome:latest
+  image: adguard/adguardhome:v0.107.78
   replicas: 1
   env:
     - name: AGH_CONFIG

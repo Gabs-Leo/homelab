@@ -20,3 +20,9 @@ directories:
       - adguard
       - jellyfin
       - filebrowser
+
+  - name: data
+    hostPath: /var/mnt/data
+    mountPath: /mnt/data
+    paths:
+      - adguard

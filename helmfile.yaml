@@ -30,6 +30,7 @@ releases:
   - name: metallb
     chart: metallb/metallb
     namespace: metallb-system
+    version: 0.16.1
 
   - name: metallb-config
     chart: ./helm/metallb-config
@@ -41,8 +42,10 @@ releases:
   - name: traefik
     chart: traefik/traefik
     namespace: traefik
+    version: 42.2.0
     values:
     - "values/traefik.yaml"
+
 
   # Jellyfin
   - name: jellyfin-config
@@ -88,6 +91,14 @@ releases:
   - name: adguard-home
     chart: ./helm/adguard-home
     namespace: adguard
+
+  - name: adguard-home-ingress-route
+    chart: ./helm/ingress-route
+    namespace: adguard
+    values:
+      - "values/adguard-ingress-route.yaml"
+    needs:
+      - adguard-home
 
   # - name: jellyfin
   #   labels:

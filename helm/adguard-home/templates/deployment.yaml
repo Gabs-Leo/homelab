@@ -26,9 +26,9 @@ spec:
         image: busybox:1.38.0
         command: ['sh', '-c', 'cp /config-template/AdGuardHome.yaml /opt/adguardhome/conf/AdGuardHome.yaml']
         volumeMounts:
-        - name: adguard-config-template
+        - name: initial-config
           mountPath: /config-template
-        - name: adguard-conf-dir
+        - name: config
           mountPath: /opt/adguardhome/conf
       # initContainers:
       #   - name: copy-config
