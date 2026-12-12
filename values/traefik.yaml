@@ -13,6 +13,17 @@ ports:
     port: 9000
     expose: 
       default: true
+  web:
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    http:
+      tls:
+        enabled: true
 providers: 
   kubernetesIngress: 
     publishedService: 

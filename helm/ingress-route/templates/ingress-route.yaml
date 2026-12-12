@@ -4,6 +4,7 @@ metadata:
   name: {{ .Values.name }}
   namespace: {{ .Release.Namespace }}
 spec:
+  tls: {}
   entryPoints:
-    - web
+    - websecure
   routes: {{- toYaml .Values.routes | nindent 4 }}

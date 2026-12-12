@@ -1,0 +1,21 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Values.certificate.name }}-root-ca
+  namespace: cert-manager
+spec:
+  isCA: true
+  commonName: Home Arpa Root CA
+  subject:
+    organizations:
+      - Homelab
+  secretName: {{ .Values.certificate.name }}-root-ca
+  duration: 87600h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Never
+  issuerRef:
+    name: selfsigned-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io

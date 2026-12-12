@@ -25,34 +25,28 @@ config:
     - Mídia:
         - Jellyfin:
             icon: jellyfin.png
-            href: http://jellyfin.home.arpa
+            href: https://jellyfin.home.arpa
             description: Filmes e séries
         - Kavita:
             icon: kavita.png
-            href: http://kavita.home.arpa
+            href: https://kavita.home.arpa
             description: Livros, quadrinhos e mangás
 
     - Arquivos:
         - Filebrowser:
             icon: filebrowser.png
-            href: http://files.home.arpa
+            href: https://files.home.arpa
             description: Gerenciador de arquivos
         - QBittorrent:
             icon: qbittorrent.png
-            href: http://torrent.home.arpa
+            href: https://torrent.home.arpa
             description: Client de BitTorrent
 
     - Ferramentas:
         - Kanboard:
             icon: kanboard.png
-            href: http://kanboard.home.arpa
+            href: https://kanboard.home.arpa
             description: Projetos e tarefas
-
-    - Config:
-        - AdguardHome:
-            icon: adguard-home.png
-            href: http://adguard.home.arpa
-            description: Servidor DNS e bloqueador de anúncios
 
   widgets:
     - datetime:
@@ -80,7 +74,7 @@ config:
       Arquivos:
         style: row
         columns: 3
-      Produtividade:
+      Ferramentas:
         style: row
         columns: 3
 
