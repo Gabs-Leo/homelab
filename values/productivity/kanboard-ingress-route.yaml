@@ -1,0 +1,7 @@
+name: kanboard
+routes:
+  - match: Host(`kanboard.home.arpa`)
+    kind: Rule
+    services:
+      - name: kanboard
+        port: 80

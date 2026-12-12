@@ -1,0 +1,4 @@
+volume:
+  name: kanboard-config
+  storage: 2Gi
+  hostPath: /var/mnt/config/kanboard

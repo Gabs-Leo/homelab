@@ -161,6 +161,31 @@ releases:
     values:
       - values/media/kavita-ingress-route.yaml
 
+  # Kanboard
+  - name: kanboard-config
+    chart: ./helm/pv-plus-pvc
+    namespace: productivity
+    createNamespace: true
+    values:
+      - values/productivity/kanboard-config.yaml
+
+  - name: kanboard
+    chart: bjw-s-labs/app-template
+    version: 5.3.0
+    namespace: productivity
+    needs:
+      - kanboard-config
+    values:
+      - values/productivity/kanboard.yaml
+
+  - name: kanboard-ingress-route
+    chart: ./helm/ingress-route
+    namespace: productivity
+    needs:
+      - kanboard
+    values:
+      - values/productivity/kanboard-ingress-route.yaml
+
   # TODO add prometheus stack later
   # - name: kube-prometheus-stack
   #   chart: prometheus-community/kube-prometheus-stack
