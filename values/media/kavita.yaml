@@ -1,0 +1,38 @@
+controllers:
+  kavita:
+    strategy: Recreate
+    containers:
+      app:
+        image:
+          repository: ghcr.io/kareadita/kavita
+          tag: latest
+          pullPolicy: IfNotPresent
+
+        env:
+          TZ: America/Sao_Paulo
+
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            memory: 1Gi
+
+service:
+  app:
+    controller: kavita
+    ports:
+      http:
+        port: 5000
+
+persistence:
+  config:
+    existingClaim: kavita-config-pvc
+    globalMounts:
+      - path: /kavita/config
+
+  media:
+    existingClaim: media-pvc
+    globalMounts:
+      - path: /media
+        readOnly: true

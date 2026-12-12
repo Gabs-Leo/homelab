@@ -12,6 +12,10 @@ repositories:
   - name: qbittorrent
     url: https://charts.gabe565.com
 
+  # Generic App Helm Chart
+  - name: bjw-s-labs
+    url: https://bjw-s-labs.github.io/helm-charts
+
 releases:
   # Bootstrap
   - name: bootstrap
@@ -130,6 +134,32 @@ releases:
       - "values/media/qbittorrent-ingress-route.yaml"
     needs:
       - qbittorrent
+
+  # Kavita
+  - name: kavita-config
+    chart: ./helm/pv-plus-pvc
+    namespace: media
+    values:
+      - "values/media/kavita-config.yaml"
+    needs:
+      - media-storage
+
+  - name: kavita
+    chart: bjw-s-labs/app-template
+    namespace: media
+    version: 5.4.0
+    values:
+      - "values/media/kavita.yaml"
+    needs:
+      - kavita-config
+
+  - name: kavita-ingress
+    namespace: media
+    chart: ./helm/ingress-route
+    needs:
+      - media/kavita
+    values:
+      - values/media/kavita-ingress-route.yaml
 
   # TODO add prometheus stack later
   # - name: kube-prometheus-stack

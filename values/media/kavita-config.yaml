@@ -1,0 +1,4 @@
+volume:
+  name: kavita-config
+  storage: 2Gi
+  hostPath: /var/mnt/config/kavita
