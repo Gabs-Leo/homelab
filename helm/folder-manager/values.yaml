@@ -12,6 +12,7 @@ directories:
       - anime
       - documentaries
       - music
+      - temp
 
   - name: config
     hostPath: /var/mnt/config
@@ -20,6 +21,7 @@ directories:
       - adguard
       - jellyfin
       - filebrowser
+      - qbittorrent
 
   - name: data
     hostPath: /var/mnt/data
