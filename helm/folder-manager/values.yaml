@@ -26,3 +26,6 @@ directories:
     mountPath: /mnt/data
     paths:
       - adguard
+      - grafana
+      - prometheus
+      - alertmanager

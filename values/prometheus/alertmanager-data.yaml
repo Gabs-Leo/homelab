@@ -1,0 +1,5 @@
+volume:
+  name: alertmanager-data
+  storage: 5Gi
+  hostPath: /var/mnt/data/alertmanager
+createPVC: false

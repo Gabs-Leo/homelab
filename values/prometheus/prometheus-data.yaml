@@ -1,0 +1,5 @@
+volume:
+  name: prometheus-data
+  storage: 50Gi
+  hostPath: /var/mnt/data/prometheus
+createPVC: false

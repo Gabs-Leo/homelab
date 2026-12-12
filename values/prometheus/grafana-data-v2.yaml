@@ -1,0 +1,4 @@
+volume:
+  name: grafana-data
+  storage: 5Gi
+  hostPath: /var/mnt/data/grafana

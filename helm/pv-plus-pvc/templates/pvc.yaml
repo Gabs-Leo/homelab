@@ -1,3 +1,4 @@
+{{- if .Values.createPVC }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -11,3 +12,4 @@ spec:
   resources:
     requests:
       storage: {{ .Values.volume.storage }}
+{{ end }}
