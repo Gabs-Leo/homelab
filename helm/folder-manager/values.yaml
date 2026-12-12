@@ -12,6 +12,8 @@ directories:
       - anime
       - documentaries
       - music
+      - books
+      - comics
       - temp
 
   - name: config
@@ -22,6 +24,7 @@ directories:
       - jellyfin
       - filebrowser
       - qbittorrent
+      - kavita
 
   - name: data
     hostPath: /var/mnt/data

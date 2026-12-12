@@ -1,0 +1,7 @@
+name: kavita
+routes:
+  - match: Host(`kavita.home.arpa`)
+    kind: Rule
+    services:
+      - name: kavita
+        port: 5000
