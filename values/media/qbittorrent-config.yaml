@@ -1,0 +1,4 @@
+volume:
+  name: qbittorrent-config
+  storage: 1Gi
+  hostPath: /var/mnt/config/qbittorrent

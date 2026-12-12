@@ -9,6 +9,8 @@ repositories:
     url: https://charts.gabe565.com
   - name: prometheus-community
     url: https://prometheus-community.github.io/helm-charts
+  - name: qbittorrent
+    url: https://charts.gabe565.com
 
 releases:
   # Bootstrap
@@ -102,6 +104,32 @@ releases:
       - "values/adguard-ingress-route.yaml"
     needs:
       - adguard-home
+
+  # Qbittorrent
+  - name: qbittorrent-config
+    chart: ./helm/pv-plus-pvc
+    namespace: media
+    values:
+      - "values/media/qbittorrent-config.yaml"
+    needs:
+      - media-storage
+
+  - name: qbittorrent
+    namespace: media
+    chart: qbittorrent/qbittorrent
+    version: 0.4.1
+    values:
+      - values/media/qbittorrent.yaml
+    needs: 
+      - qbittorrent-config
+
+  - name: qbittorrent-ingress-route
+    chart: ./helm/ingress-route
+    namespace: media
+    values:
+      - "values/media/qbittorrent-ingress-route.yaml"
+    needs:
+      - qbittorrent
 
   # TODO add prometheus stack later
   # - name: kube-prometheus-stack

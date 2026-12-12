@@ -1,0 +1,35 @@
+image:
+  repository: ghcr.io/linuxserver/qbittorrent
+  tag: 5.3.1 #version-5.0.3-r0
+  pullPolicy: IfNotPresent
+
+env:
+  TZ: America/Sao_Paulo
+  PUID: "0"
+  PGID: "0"
+
+service:
+  main:
+    ports:
+      http:
+        port: 8080
+  bittorrent:
+    enabled: false
+    ports:
+      bittorrent:
+        enabled: true
+        port: 6881
+        protocol: TCP
+
+persistence:
+  config:
+    enabled: true
+    storageClass: ""
+    accessMode: ReadWriteOnce
+    existingClaim: qbittorrent-config-pvc
+    size: 1Gi
+
+  media:
+    enabled: true
+    existingClaim: media-pvc
+    mountPath: /media

@@ -1,0 +1,7 @@
+name: qbittorrent
+routes:
+  - match: Host(`torrent.home.arpa`)
+    kind: Rule
+    services:
+      - name: qbittorrent
+        port: 8080
