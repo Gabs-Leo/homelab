@@ -16,6 +16,10 @@ repositories:
   - name: bjw-s-labs
     url: https://bjw-s-labs.github.io/helm-charts
 
+  # Homepage Helm Repo
+  - name: jameswynn
+    url: https://jameswynn.github.io/helm-charts
+
 releases:
   # Bootstrap
   - name: bootstrap
@@ -185,6 +189,23 @@ releases:
       - kanboard
     values:
       - values/productivity/kanboard-ingress-route.yaml
+
+  # Homepage
+  - name: homepage
+    chart: jameswynn/homepage
+    version: 2.1.0
+    namespace: homepage
+    createNamespace: true
+    values:
+      - values/homepage.yaml
+
+  - name: homepage-ingress
+    chart: ./helm/ingress-route
+    namespace: homepage
+    needs:
+      - homepage
+    values:
+      - values/homepage-ingress-route.yaml
 
   # TODO add prometheus stack later
   # - name: kube-prometheus-stack

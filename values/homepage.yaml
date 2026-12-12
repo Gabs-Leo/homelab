@@ -1,0 +1,92 @@
+image:
+  repository: ghcr.io/gethomepage/homepage
+  tag: v1.2.0
+
+service:
+  main:
+    ports:
+      http:
+        port: 3000
+
+controller:
+  strategy: Recreate
+
+env:
+  - name: TZ
+    value: America/Sao_Paulo
+
+  - name: HOMEPAGE_ALLOWED_HOSTS
+    value: lab.home.arpa
+
+config:
+  bookmarks: []
+
+  services:
+    - Mídia:
+        - Jellyfin:
+            icon: jellyfin.png
+            href: http://jellyfin.home.arpa
+            description: Filmes e séries
+        - Kavita:
+            icon: kavita.png
+            href: http://kavita.home.arpa
+            description: Livros, quadrinhos e mangás
+
+    - Arquivos:
+        - Filebrowser:
+            icon: filebrowser.png
+            href: http://files.home.arpa
+            description: Gerenciador de arquivos
+        - QBittorrent:
+            icon: qbittorrent.png
+            href: http://torrent.home.arpa
+            description: Client de BitTorrent
+
+    - Ferramentas:
+        - Kanboard:
+            icon: kanboard.png
+            href: http://kanboard.home.arpa
+            description: Projetos e tarefas
+
+    - Config:
+        - AdguardHome:
+            icon: adguard-home.png
+            href: http://adguard.home.arpa
+            description: Servidor DNS e bloqueador de anúncios
+
+  widgets:
+    - datetime:
+        text_size: xl
+        format:
+          dateStyle: full
+          timeStyle: short
+
+    - search:
+        provider: duckduckgo
+        target: _blank
+
+  kubernetes:
+    mode: disable
+
+  settingsString: |
+    title: Homelab
+    headerStyle: boxed
+    theme: dark
+    color: slate
+    layout:
+      Mídia:
+        style: row
+        columns: 3
+      Arquivos:
+        style: row
+        columns: 3
+      Produtividade:
+        style: row
+        columns: 3
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 80Mi
+  limits:
+    memory: 256Mi

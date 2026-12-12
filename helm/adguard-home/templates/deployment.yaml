@@ -24,7 +24,7 @@ spec:
       initContainers:
       - name: config-init
         image: busybox:1.38.0
-        command: ['sh', '-c', 'cp /config-template/AdGuardHome.yaml /opt/adguardhome/conf/AdGuardHome.yaml']
+        command: ['sh', '-c', '[ -f /opt/adguardhome/conf/AdGuardHome.yaml ] || cp /config-template/AdGuardHome.yaml /opt/adguardhome/conf/AdGuardHome.yaml'] # cp /config-template/AdGuardHome.yaml /opt/adguardhome/conf/AdGuardHome.yaml
         volumeMounts:
         - name: initial-config
           mountPath: /config-template
