@@ -1,0 +1,7 @@
+name: homepage-ingress-route
+routes:
+  - match: Host(`lab.home.arpa`)
+    kind: Rule
+    services:
+      - name: homepage
+        port: 3000

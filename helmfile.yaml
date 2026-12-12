@@ -12,9 +12,17 @@ repositories:
   - name: qbittorrent
     url: https://charts.gabe565.com
 
+  # Cert Manager Helm Chart
+  - name: jetstack
+    url: https://charts.jetstack.io
+
   # Generic App Helm Chart
   - name: bjw-s-labs
     url: https://bjw-s-labs.github.io/helm-charts
+
+  # Homepage Helm Repo
+  - name: jameswynn
+    url: https://jameswynn.github.io/helm-charts
 
 releases:
   # Bootstrap
@@ -160,6 +168,63 @@ releases:
       - media/kavita
     values:
       - values/media/kavita-ingress-route.yaml
+
+  # Kanboard
+  - name: kanboard-config
+    chart: ./helm/pv-plus-pvc
+    namespace: productivity
+    createNamespace: true
+    values:
+      - values/productivity/kanboard-config.yaml
+
+  - name: kanboard
+    chart: bjw-s-labs/app-template
+    version: 5.3.0
+    namespace: productivity
+    needs:
+      - kanboard-config
+    values:
+      - values/productivity/kanboard.yaml
+
+  - name: kanboard-ingress-route
+    chart: ./helm/ingress-route
+    namespace: productivity
+    needs:
+      - kanboard
+    values:
+      - values/productivity/kanboard-ingress-route.yaml
+
+  # Homepage
+  - name: homepage
+    chart: jameswynn/homepage
+    version: 2.1.0
+    namespace: homepage
+    createNamespace: true
+    values:
+      - values/homepage.yaml
+
+  - name: homepage-ingress
+    chart: ./helm/ingress-route
+    namespace: homepage
+    needs:
+      - homepage
+    values:
+      - values/homepage-ingress-route.yaml
+
+  #CertManager
+  - name: cert-manager
+    chart: jetstack/cert-manager
+    version: v1.21.3
+    namespace: cert-manager
+    createNamespace: true
+    values:
+      - values/cert-manager.yaml
+
+  - name: cert-manager-pki
+    chart: ./helm/cert-manager-pki
+    namespace: cert-manager
+    needs:
+      - cert-manager
 
   # TODO add prometheus stack later
   # - name: kube-prometheus-stack

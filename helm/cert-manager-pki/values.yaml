@@ -1,0 +1,5 @@
+certificate:
+  name: home-arpa
+  dnsNames:
+    - "*.home.arpa"
+    - "home.arpa"

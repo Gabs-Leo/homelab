@@ -1,0 +1,33 @@
+controllers:
+  main:
+    strategy: Recreate
+    containers:
+      app:
+        image:
+          repository: kanboard/kanboard
+          tag: v1.2.58
+          pullPolicy: IfNotPresent
+
+        env:
+          TZ: America/Sao_Paulo
+          APP_URL: http://kanboard.home.arpa
+
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            memory: 512Mi
+
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 80
+
+persistence:
+  data:
+    existingClaim: kanboard-config-pvc
+    globalMounts:
+      - path: /var/www/app/data

@@ -25,6 +25,7 @@ directories:
       - filebrowser
       - qbittorrent
       - kavita
+      - kanboard
 
   - name: data
     hostPath: /var/mnt/data
