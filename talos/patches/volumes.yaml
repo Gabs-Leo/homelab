@@ -12,3 +12,12 @@ apiVersion: v1alpha1
 kind: UserVolumeConfig
 name: data
 volumeType: directory
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: prometheus
+volumeType: partition
+provisioning:
+  diskSelector:
+    match: disk.transport == "sata"
+  maxSize: 50GiB

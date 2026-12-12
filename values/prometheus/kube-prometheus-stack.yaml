@@ -1,0 +1,113 @@
+# prometheus:
+#   prometheusSpec:
+#     retention: 3d
+#     retentionSize: 1GB
+
+#     storageSpec:
+#       volumeClaimTemplate:
+#         spec:
+#           storageClassName: ""
+#           volumeName: prometheus-data-pv
+#           accessModes:
+#             - ReadWriteOnce
+#           resources:
+#             requests:
+#               storage: 3Gi
+
+# grafana:
+#   persistence:
+#     enabled: true
+#     existingClaim: grafana-data-pvc
+
+###
+
+# kube-prometheus-stack-values.yaml
+
+# Prometheus configuration
+prometheus:
+  prometheusSpec:
+    # Storage for metrics
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          volumeName: prometheus-data-pv
+          resources:
+            requests:
+              storage: 50Gi
+
+    # Retention settings
+    retention: 30d
+    retentionSize: "45GB"
+
+    # Resource limits
+    resources:
+      requests:
+        cpu: 500m
+        memory: 2Gi
+      limits:
+        cpu: 2
+        memory: 4Gi
+
+    # Scrape all ServiceMonitors in all namespaces
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+
+# Grafana configuration
+grafana:
+  enabled: true
+  persistence:
+    enabled: true
+    size: 10Gi
+    existingClaim: grafana-data-pvc
+  service:
+    type: NodePort
+    nodePort: 31300
+  adminPassword: "change-me-please"
+
+  # Additional data sources
+  additionalDataSources:
+  - name: Alertmanager
+    type: alertmanager
+    url: http://kube-prometheus-stack-alertmanager.monitoring:9093
+    access: proxy
+    jsonData:
+      implementation: prometheus
+
+# Alertmanager configuration
+alertmanager:
+  alertmanagerSpec:
+    storage:
+      volumeClaimTemplate:
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          volumeName: alertmanager-data-pv
+          resources:
+            requests:
+              storage: 5Gi
+
+# Node exporter - runs on all nodes including Talos control plane
+nodeExporter:
+  enabled: true
+
+# kube-state-metrics
+kubeStateMetrics:
+  enabled: true
+
+# Talos-specific: kubelet configuration
+kubelet:
+  enabled: true
+  serviceMonitor:
+    # Talos exposes kubelet metrics on a different path
+    cAdvisorMetricRelabelings:
+    - sourceLabels: [__name__]
+      regex: 'container_cpu_cfs_throttled_seconds_total'
+      action: drop
+
+# Talos-specific: etcd monitoring
+kubeEtcd:
+  enabled: true
+  service:
+    enabled: true
+    port: 2381
+    targetPort: 2381

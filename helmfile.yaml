@@ -7,6 +7,8 @@ repositories:
     url: https://traefik.github.io/charts
   - name: adguard-home
     url: https://charts.gabe565.com
+  - name: prometheus-community
+    url: https://prometheus-community.github.io/helm-charts
 
 releases:
   # Bootstrap
@@ -91,6 +93,7 @@ releases:
   - name: adguard-home
     chart: ./helm/adguard-home
     namespace: adguard
+    forceConflicts: true
 
   - name: adguard-home-ingress-route
     chart: ./helm/ingress-route
@@ -100,13 +103,41 @@ releases:
     needs:
       - adguard-home
 
-  # - name: jellyfin
-  #   labels:
-  #     job: jellyfin
-  #   chart: https://jellyfin.github.io/jellyfin-helm
+  # TODO add prometheus stack later
+  # - name: kube-prometheus-stack
+  #   chart: prometheus-community/kube-prometheus-stack
+  #   namespace: monitoring
+  #   needs:
+  #     - grafana-data
+  #     - prometheus-data
+  #     - alertmanager-data
+  #   version: 94.6.0
   #   values:
-  #   - "values/jellyfin.yaml"
-    # DB host, port, and connection opts for the environment
-    # DB username and password encrypted with helm-secrets (getsops/sops)
-    # secrets:
-    # - "deploy/environments/{{ env "RAILS_ENV" }}/secrets.yaml"
+  #     - "values/prometheus/kube-prometheus-stack.yaml"
+
+  # - name: prometheus-data
+  #   chart: ./helm/pv-plus-pvc
+  #   namespace: monitoring
+  #   values:
+  #     - "values/prometheus/prometheus-data.yaml"
+
+  # - name: alertmanager-data
+  #   chart: ./helm/pv-plus-pvc
+  #   namespace: monitoring
+  #   values:
+  #     - "values/prometheus/alertmanager-data.yaml"
+
+  # - name: grafana-data
+  #   chart: ./helm/pv-plus-pvc
+  #   namespace: monitoring
+  #   values:
+  #     - "values/prometheus/grafana-data-v2.yaml"
+
+
+  # - name: grafana-ingress-route
+  #   chart: ./helm/ingress-route
+  #   namespace: monitoring
+  #   values:
+  #     - "values/grafana-ingress-route.yaml"
+  #   needs:
+  #     - kube-prometheus-stack
