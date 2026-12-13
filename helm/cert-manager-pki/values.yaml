@@ -1,5 +1,10 @@
 certificate:
   name: home-arpa
   dnsNames:
-    - "*.home.arpa"
-    - "home.arpa"
+    - kanboard.home.arpa
+    - jellyfin.home.arpa
+    - grafana.home.arpa
+    - kavita.home.arpa
+    - adguard.home.arpa
+    - qbittorrent.home.arpa
+    - home.home.arpa
