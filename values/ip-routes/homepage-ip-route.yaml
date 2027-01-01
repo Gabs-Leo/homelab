@@ -1,0 +1,13 @@
+name: homepage-ip
+
+entryPoints:
+  - homepage
+
+tls: false
+
+routes:
+  - match: PathPrefix(`/`)
+    kind: Rule
+    services:
+      - name: homepage
+        port: 3000

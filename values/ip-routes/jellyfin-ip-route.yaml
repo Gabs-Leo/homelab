@@ -1,0 +1,13 @@
+name: jellyfin-ip
+
+entryPoints:
+  - jellyfin
+
+tls: false
+
+routes:
+  - match: PathPrefix(`/`)
+    kind: Rule
+    services:
+      - name: jellyfin
+        port: 8096

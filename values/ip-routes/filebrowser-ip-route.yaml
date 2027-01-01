@@ -1,0 +1,13 @@
+name: filebrowser-ip
+
+entryPoints:
+  - filebrowser
+
+tls: false
+
+routes:
+  - match: PathPrefix(`/`)
+    kind: Rule
+    services:
+      - name: filebrowser-quantum
+        port: 80

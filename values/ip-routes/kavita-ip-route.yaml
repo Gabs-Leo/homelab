@@ -1,0 +1,13 @@
+name: kavita-ip
+
+entryPoints:
+  - kavita
+
+tls: false
+
+routes:
+  - match: PathPrefix(`/`)
+    kind: Rule
+    services:
+      - name: kavita
+        port: 5000

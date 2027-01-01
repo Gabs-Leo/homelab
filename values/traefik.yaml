@@ -20,6 +20,49 @@ ports:
           to: websecure
           scheme: https
           permanent: true
+
+  homepage:
+    port: 8085
+    exposedPort: 8085
+    protocol: TCP
+    expose:
+      default: true
+
+  kanboard:
+    port: 8081
+    exposedPort: 8081
+    protocol: TCP
+    expose:
+      default: true
+
+  qbittorrent:
+    port: 8082
+    exposedPort: 8082
+    protocol: TCP
+    expose:
+      default: true
+
+  filebrowser:
+    port: 8083
+    exposedPort: 8083
+    protocol: TCP
+    expose:
+      default: true
+
+  jellyfin:
+    port: 8096
+    exposedPort: 8096
+    protocol: TCP
+    expose:
+      default: true
+
+  kavita:
+    port: 5000
+    exposedPort: 5000
+    protocol: TCP
+    expose:
+      default: true
+
   websecure:
     http:
       tls:

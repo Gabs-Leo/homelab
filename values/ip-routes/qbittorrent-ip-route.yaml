@@ -1,0 +1,13 @@
+name: qbittorrent-ip
+
+entryPoints:
+  - qbittorrent
+
+tls: false
+
+routes:
+  - match: PathPrefix(`/`)
+    kind: Rule
+    services:
+      - name: qbittorrent
+        port: 8080
