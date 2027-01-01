@@ -4,7 +4,21 @@ metadata:
   name: {{ .Values.name }}
   namespace: {{ .Release.Namespace }}
 spec:
-  tls: {}
   entryPoints:
-    - websecure
-  routes: {{- toYaml .Values.routes | nindent 4 }}
+    {{- toYaml .Values.entryPoints | nindent 4 }}
+  {{- if .Values.tls }}
+  tls: {}
+  {{- end }}
+  routes:
+    {{- toYaml .Values.routes | nindent 4 }}
+
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: {{ .Values.name }}
+#   namespace: {{ .Release.Namespace }}
+# spec:
+#   tls: {}
+#   entryPoints:
+#     - websecure
+#   routes: {{- toYaml .Values.routes | nindent 4 }}

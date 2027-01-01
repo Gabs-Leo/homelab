@@ -1,0 +1,13 @@
+name: kanboard-ip
+
+entryPoints:
+  - kanboard
+
+tls: false
+
+routes:
+  - match: PathPrefix(`/`)
+    kind: Rule
+    services:
+      - name: kanboard
+        port: 80

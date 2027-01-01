@@ -1,4 +1,11 @@
+
 name: whoami
+
+entryPoints:
+  - websecure
+
+tls: true
+
 routes:
   - match: Host(`whoami.home.arpa`)
     kind: Rule

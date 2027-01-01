@@ -226,6 +226,56 @@ releases:
     needs:
       - cert-manager
 
+  # Ip routes
+  - name: homepage-ip-route
+    chart: ./helm/ingress-route
+    namespace: homepage
+    needs:
+      - homepage
+    values:
+      - values/ip-routes/homepage-ip-route.yaml
+
+  - name: kanboard-ip-route
+    chart: ./helm/ingress-route
+    namespace: productivity
+    needs:
+      - kanboard
+    values:
+      - values/ip-routes/kanboard-ip-route.yaml
+
+  - name: qbittorrent-ip-route
+    chart: ./helm/ingress-route
+    namespace: media
+    needs:
+      - qbittorrent
+    values:
+      - values/ip-routes/qbittorrent-ip-route.yaml
+
+  - name: filebrowser-ip-route
+    chart: ./helm/ingress-route
+    namespace: media
+    needs:
+      - filebrowser
+    values:
+      - values/ip-routes/filebrowser-ip-route.yaml
+
+  - name: jellyfin-ip-route
+    chart: ./helm/ingress-route
+    namespace: media
+    needs:
+      - jellyfin
+    values:
+      - values/ip-routes/jellyfin-ip-route.yaml
+
+  - name: kavita-ip-route
+    chart: ./helm/ingress-route
+    namespace: media
+    needs:
+      - kavita
+    values:
+      - values/ip-routes/kavita-ip-route.yaml
+
+
   # TODO add prometheus stack later
   # - name: kube-prometheus-stack
   #   chart: prometheus-community/kube-prometheus-stack
